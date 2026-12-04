@@ -1,0 +1,657 @@
+/* ==========================================================================
+   1. VARIABLES, TEMA OSCURO Y BASE GLOBAL
+   ========================================================================== */
+:root {
+  --bg: #f7f6fd;
+  --surf: #fff;
+  --ink: #1b1750;
+  --mut: #5d5a82;
+  --pri: #4b2bb5;
+  --pri2: #2a3fb0;
+  --acc: #14b8a6;
+  --soft: #ece8fb;
+  --line: #e1ddf3;
+  --err: #dc2626;
+  --sh: 0 8px 28px rgba(60, 40, 140, 0.1);
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f0d26;
+    --surf: #1a1740;
+    --ink: #f0eeff;
+    --mut: #b2aed6;
+    --pri: #9d83ff;
+    --pri2: #6f86ff;
+    --soft: #26225a;
+    --line: #352f72;
+    --err: #f87171;
+    --sh: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  line-height: 1.55;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.w {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0 clamp(20px, 5vw, 120px);
+}
+
+section {
+  padding: 56px 0;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  margin: 0 0 10px;
+  line-height: 1.2;
+}
+
+.lead {
+  color: var(--mut);
+  max-width: 56ch;
+  margin: 0 0 26px;
+}
+
+/* ==========================================================================
+   2. COMPONENTES COMPARTIDOS (HEADER, BOTONES, TARJETAS, FILTROS, FOOTER)
+   ========================================================================== */
+header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 68px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+}
+
+.logo-svg {
+  height: 40px;
+  width: auto;
+  flex-shrink: 0;
+}
+
+nav {
+  margin-left: auto;
+  display: flex;
+  gap: 26px;
+  font-size: 0.93rem;
+  color: var(--mut);
+}
+
+nav a {
+  white-space: nowrap;
+}
+
+nav a:hover,
+nav a.on {
+  color: var(--pri);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1.5px solid var(--pri);
+  background: var(--pri);
+  color: #fff;
+  padding: 11px 22px;
+  border-radius: 999px;
+  font: 600 0.93rem inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.btn.o {
+  background: var(--surf);
+  color: var(--pri);
+}
+
+.btn:focus-visible,
+a:focus-visible,
+.chip:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--acc);
+  outline-offset: 2px;
+}
+
+.eb {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--pri2);
+}
+
+.card {
+  background: var(--surf);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: var(--sh);
+}
+
+.card h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.card .s {
+  color: var(--pri);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.card p {
+  margin: 0 0 14px;
+  color: var(--mut);
+  font-size: 0.9rem;
+}
+
+.lk {
+  font-weight: 600;
+  color: var(--pri);
+  font-size: 0.88rem;
+  border: 1px solid var(--line);
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--soft);
+  display: inline-block;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.fg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--mut);
+}
+
+.chip {
+  border: 1px solid var(--line);
+  background: var(--surf);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 7px 15px;
+  font: inherit;
+  font-size: 0.87rem;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--pri);
+  border-color: var(--pri);
+  color: #fff;
+}
+
+.mod {
+  font-size: 0.76rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 3px 10px;
+  background: #d8f5ef;
+  color: #0b6b5f;
+  display: inline-block;
+  margin-right: 4px;
+}
+
+.mod.p {
+  background: #e6e0ff;
+  color: #40259c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mod {
+    background: #12403b;
+    color: #8cf0df;
+  }
+
+  :root:not([data-theme="light"]) .mod.p {
+    background: #3a3090;
+    color: #dcd3ff;
+  }
+}
+
+.empty {
+  display: none;
+  color: var(--mut);
+  padding: 12px 0;
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.card-actions {
+  margin-top: 16px;
+}
+
+.page-head {
+  background: linear-gradient(135deg, var(--soft), var(--bg) 70%);
+  padding: 44px 0 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-head .eb {
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.page-head h1 {
+  font-size: clamp(1.8rem, 3.6vw, 3rem);
+  line-height: 1.15;
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+
+.page-head h1 span {
+  color: var(--pri);
+}
+
+.page-head .lead {
+  margin-bottom: 0;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 34px 0 90px;
+  color: var(--mut);
+  font-size: 0.9rem;
+}
+
+.fg3 {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 24px;
+}
+
+footer b {
+  color: var(--ink);
+  display: block;
+  margin-bottom: 6px;
+}
+
+.wa {
+  position: fixed;
+  right: 18px;
+  bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #25d366;
+  color: #073b1b;
+  font-weight: 700;
+  padding: 13px 18px;
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+
+.wa svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ==========================================================================
+   3. BLOQUE ESPECÍFICO DE INDEX.HTML
+   ========================================================================== */
+.hero {
+  background: linear-gradient(135deg, var(--soft), var(--bg) 70%);
+  min-height: calc(100vh - 68px);
+  display: flex;
+  align-items: center;
+  padding: 40px 0;
+}
+
+.hero .w {
+  width: 100%;
+}
+
+.hg {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4.4vw, 4.4rem);
+  line-height: 1.12;
+  margin: 6px 0 16px;
+  letter-spacing: -0.01em;
+}
+
+.hero h1 span {
+  color: var(--pri);
+}
+
+.hero p {
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  color: var(--mut);
+  max-width: 50ch;
+  margin: 0 0 26px;
+}
+
+.resumen-panel.hero-logo-box {
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  background: #ffffff;
+  border-radius: 26px;
+  z-index: 1;
+}
+
+/* Mancha / forma orgánica detrás del cuadrado */
+.resumen-panel.hero-logo-box::before {
+  content: "";
+  position: absolute;
+  inset: -14% -24%;
+  border-radius: 58% 42% 52% 48% / 45% 55% 45% 55%;
+  background: radial-gradient(
+    circle at 30% 45%,
+    rgba(116, 138, 175, 0.34),
+    rgba(72, 112, 128, 0.24) 65%,
+    transparent 80%
+  );
+  z-index: -1;
+  pointer-events: none;
+}
+
+.resumen-panel.hero-logo-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 26px;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .resumen-panel.hero-logo-box {
+    max-width: 230px;
+    border-radius: 22px;
+  }
+
+  .resumen-panel.hero-logo-box img {
+    border-radius: 22px;
+  }
+}
+
+.cta {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+
+.trust {
+  display: flex;
+  gap: 26px;
+  flex-wrap: wrap;
+  font-size: 0.85rem;
+  color: var(--mut);
+}
+
+.trust b {
+  display: block;
+  color: var(--ink);
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.stat-box {
+  background: var(--soft);
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+}
+
+.stat-box b {
+  display: block;
+  font-size: 1.5rem;
+  color: var(--pri);
+}
+
+.stat-box span {
+  font-size: 0.85rem;
+  color: var(--mut);
+}
+
+.book {
+  background: linear-gradient(120deg, var(--pri), var(--pri2));
+  border-radius: 22px;
+  padding: 34px;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 30px;
+  align-items: center;
+  color: #fff;
+}
+
+.book h2 {
+  color: #fff;
+}
+
+.book p {
+  margin: 0;
+  opacity: 0.92;
+}
+
+form {
+  background: var(--surf);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: grid;
+  gap: 4px;
+}
+
+input:not([type="checkbox"]),
+select {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  width: 100%;
+}
+
+.check-privacidad {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-weight: 400;
+  font-size: 0.82rem;
+  color: var(--mut);
+  cursor: pointer;
+}
+
+.check-privacidad input[type="checkbox"] {
+  margin-top: 2px;
+  accent-color: var(--pri);
+}
+
+form .btn {
+  grid-column: 1 / -1;
+  justify-content: center;
+}
+
+#form-error {
+  grid-column: 1 / -1;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--err);
+  display: none;
+  margin: 0;
+}
+
+#ok {
+  grid-column: 1 / -1;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--acc);
+  display: none;
+  margin: 0;
+}
+
+/* ==========================================================================
+   4. BLOQUE ESPECÍFICO DE PSICOLOGOS.HTML (Y VISTA PREVIA EN INDEX)
+   ========================================================================== */
+.grid-psicologos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+/* ==========================================================================
+   5. BLOQUE ESPECÍFICO DE ESPECIALIDADES.HTML (Y VISTA PREVIA EN INDEX)
+   ========================================================================== */
+.grid-especialidades {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* ==========================================================================
+   6. RESPONSIVE (ESCRITORIO, TABLETAS Y CELULARES)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .nav {
+    gap: 12px;
+  }
+
+  nav {
+    display: flex;
+    gap: 14px;
+    font-size: 0.84rem;
+  }
+
+  .hg,
+  .book {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-psicologos {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .grid-especialidades {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .fg3 {
+    grid-template-columns: 1fr;
+  }
+
+  .nav .btn {
+    margin-left: auto;
+    padding: 9px 16px;
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 680px) {
+  nav {
+    display: none;
+  }
+
+  .grid-psicologos,
+  .grid-especialidades {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  form,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .book {
+    padding: 22px;
+  }
+
+  .wa {
+    padding: 11px 15px;
+    font-size: 0.88rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>PsicoPlus — Clínica Psicológica</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="w nav">
+      <a class="brand" href="index.html">
+        <svg class="logo-svg" viewBox="0 0 36 36" width="36" height="36" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="32" height="32" rx="10" fill="var(--soft)" stroke="var(--pri)" stroke-width="2" />
+          <path d="M18 9c-4.5 0-8 3.2-8 7.4 0 5.4 8 10.6 8 10.6s8-5.2 8-10.6c0-4.2-3.5-7.4-8-7.4z" fill="var(--pri)" />
+          <circle cx="18" cy="16" r="2.6" fill="#fff" />
+        </svg>
+        <span>PSICOPLUS</span>
+      </a>
+
+      <nav aria-label="Menú principal">
+        <a href="index.html" class="on">Inicio</a>
+        <a href="especialidades.html">especialidades</a>
+        <a href="psicologos.html">psicologos</a>
+        <a href="#cita">Cita</a>
+      </nav>
+
+      <a class="btn" href="#cita">Reservar cita</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="w hg">
+        <div>
+          <div class="eb">PsicoPlus • Bienestar y salud mental</div>
+          <h1>Acompañamiento psicológico para una <span>mente más clara</span></h1>
+          <p>
+            Conoce nuestras áreas de atención y nuestro equipo profesional, con datos cargados
+            desde nuestros datasets de especialidades y psicólogos.
+          </p>
+          <div class="cta">
+            <a class="btn" href="#cita">Reservar cita</a>
+            <a class="btn o" href="especialidades.html">especialidades</a>
+            <a class="btn o" href="psicologos.html">psicologos</a>
+          </div>
+          <div class="trust">
+            <div><b>Confidencialidad</b>Espacio seguro</div>
+            <div><b>Atención flexible</b>Presencial y online</div>
+            <div><b>Datasets activos</b>especialidades y psicologos</div>
+          </div>
+        </div>
+
+        <aside class="card resumen-panel hero-logo-box" aria-label="Logo PsicoPlus">
+          <img src="assets/img/logo.webp" alt="Logo Lumen Clínica Psicológica">
+          
+        </aside>
+      </div>
+    </section>
+
+    <section id="especialidades-destacadas">
+      <div class="w">
+        <h2>Especialidades</h2>
+        <p class="lead">Áreas de intervención psicológica disponibles en PsicoPlus.</p>
+        <div class="grid-especialidades" id="index-especialidades"></div>
+        <p class="empty" id="sin-index-especialidades">No hay especialidades registradas en el dataset.</p>
+        <div class="card-actions">
+          <a class="lk" href="especialidades.html">Ver todas las especialidades</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="psicologos-destacados">
+      <div class="w">
+        <h2>psicologos</h2>
+        <p class="lead">Especialistas del equipo registrados en nuestro dataset.</p>
+        <div class="grid-psicologos" id="index-psicologos"></div>
+        <p class="empty" id="sin-index-psicologos">No hay psicólogos registrados en el dataset.</p>
+        <div class="card-actions">
+          <a class="lk" href="psicologos.html">Ver todos los psicologos</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="cita">
+      <div class="w">
+        <div class="book">
+          <div>
+            <h2>Reserva tu cita</h2>
+            <p>
+              Elige una especialidad y un psicólogo desde los datos cargados de tus CSV y envía tu solicitud.
+            </p>
+          </div>
+
+          <form id="form-cita" novalidate>
+            <label>
+              Nombre completo *
+              <input type="text" id="nombre" name="nombre" placeholder="Ej. Carla Quispe" required />
+            </label>
+
+            <label>
+              Correo electrónico *
+              <input type="email" id="correo" name="correo" placeholder="correo@ejemplo.com" required />
+            </label>
+
+            <label>
+              especialidades *
+              <select id="select-especialidad" name="especialidad" required>
+                <option value="">Cargando especialidades...</option>
+              </select>
+            </label>
+
+            <label>
+              psicologos *
+              <select id="select-psicologo" name="psicologo" required>
+                <option value="">Cargando psicologos...</option>
+              </select>
+            </label>
+
+            <label class="check-privacidad">
+              <input type="checkbox" id="privacidad" name="privacidad" required />
+              <span>Acepto la política de privacidad y el tratamiento confidencial de mis datos.</span>
+            </label>
+
+            <p id="form-error" role="alert" aria-live="polite"></p>
+            <button type="submit" class="btn">Solicitar cita</button>
+            <p id="ok" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="w fg3">
+      <div>
+        <b>PSICOPLUS</b>
+        <p>Plataforma de atención psicológica con datasets de especialidades y psicólogos.</p>
+      </div>
+      <div>
+        <b>Secciones</b>
+        <p>
+          <a href="index.html">Inicio</a> •
+          <a href="especialidades.html">especialidades</a> •
+          <a href="psicologos.html">psicologos</a>
+        </p>
+      </div>
+      <div>
+        <b>Privacidad</b>
+        <p>Validación de campos y consentimiento previo en el formulario de reserva.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a
+    class="wa"
+    href="https://wa.me/51999999999?text=Hola%20PsicoPlus,%20quisiera%20informaci%C3%B3n%20para%20reservar%20una%20cita"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Escribir a PsicoPlus por WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.75 4.88-1.28A10 10 0 1 0 12 2zm5.8 14.1c-.24.68-1.4 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.38-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.1.98 2.02 1.28 2.31 1.43.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.66-.14.27.1 1.71.81 2 .95.29.15.48.22.55.34.07.12.07.7-.17 1.38z" />
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script src="app.js"></script>
+</body>
+</html>
