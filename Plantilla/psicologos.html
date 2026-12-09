@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>psicologos — PsicoPlus</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="w nav">
+      <a class="brand" href="index.html">
+        <svg class="logo-svg" viewBox="0 0 36 36" width="36" height="36" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="32" height="32" rx="10" fill="var(--soft)" stroke="var(--pri)" stroke-width="2" />
+          <path d="M18 9c-4.5 0-8 3.2-8 7.4 0 5.4 8 10.6 8 10.6s8-5.2 8-10.6c0-4.2-3.5-7.4-8-7.4z" fill="var(--pri)" />
+          <circle cx="18" cy="16" r="2.6" fill="#fff" />
+        </svg>
+        <span>PSICOPLUS</span>
+      </a>
+
+      <nav aria-label="Menú principal">
+        <a href="index.html">Inicio</a>
+        <a href="especialidades.html">especialidades</a>
+        <a href="psicologos.html" class="on">psicologos</a>
+        <a href="index.html#cita">Cita</a>
+      </nav>
+
+      <a class="btn" href="index.html#cita">Reservar cita</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="w">
+        <div class="eb">Equipo profesional • PsicoPlus</div>
+        <h1>Nuestros <span>psicologos</span></h1>
+        <p class="lead">
+          Conoce a los especialistas registrados en el dataset y filtra por modalidad de atención.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="w">
+        <div class="filters" role="group" aria-label="Filtrar psicologos por modalidad">
+          <div class="fg">
+            <span>Modalidad:</span>
+            <button type="button" class="chip" data-group="modalidad" data-val="todas" aria-pressed="true">Todas</button>
+            <button type="button" class="chip" data-group="modalidad" data-val="presencial" aria-pressed="false">Presencial</button>
+            <button type="button" class="chip" data-group="modalidad" data-val="virtual" aria-pressed="false">Online</button>
+          </div>
+        </div>
+
+        <div class="grid-psicologos" id="lista-psicologos"></div>
+        <p class="empty" id="sin-psicologos">No hay psicólogos que coincidan con este filtro.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="w fg3">
+      <div>
+        <b>PSICOPLUS</b>
+        <p>Atención psicológica profesional, cercana y confidencial.</p>
+      </div>
+      <div>
+        <b>Secciones</b>
+        <p>
+          <a href="index.html">Inicio</a> •
+          <a href="especialidades.html">especialidades</a> •
+          <a href="psicologos.html">psicologos</a>
+        </p>
+      </div>
+      <div>
+        <b>Citas</b>
+        <p>Agenda tu sesión desde <a href="index.html#cita">el formulario de reserva</a>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE WHATSAPP -->
+  <a
+    class="wa"
+    href="https://wa.me/51999999999?text=Hola%20PsicoPlus,%20quisiera%20informaci%C3%B3n%20para%20reservar%20una%20cita"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Escribir a PsicoPlus por WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2a10 10 0 0 0-8.66 15l-1.3 4.75 4.88-1.28A10 10 0 1 0 12 2zm5.8 14.1c-.24.68-1.4 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.18-4.95-4.38-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.66.5.24.58.82 2 .9 2.15.07.14.12.31.02.5-.1.2-.15.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.1.98 2.02 1.28 2.31 1.43.29.14.46.12.63-.07.17-.2.72-.84.91-1.13.2-.29.39-.24.66-.14.27.1 1.71.81 2 .95.29.15.48.22.55.34.07.12.07.7-.17 1.38z" />
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <script src="app.js"></script>
+</body>
+</html>
